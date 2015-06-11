@@ -6,12 +6,16 @@
  - grant (resource), connect to (계정ID); - 권한 부여   
  - grant (DBA) to (유저ID); - 권한 부여   
  - @(filepath)   
+>    
 >sql파일 실행   
  - set (속성) (속성값);   
+>    
 >속성 설정   
  - rem (문장);   
+>    
 >주석   
  - ed   
+>    
 >마지막 명령어가 저장된 버퍼   
  - /   
 >마지막 명령어 재실행   
@@ -27,7 +31,10 @@
  - 공백은 무시됨   
 
  - select *|{[ALL|DISTINCT] column | expr[alias],...} from table   
->    
+>
 >ex) select * from (DBNAME);   
->    select id from userinfo;   
- - creat    
+>select ename, sal, comm from emp;   
+ - nvl(*,*)   
+>    
+> null일경우 왼쪽값, 아닐경우 오른쪽값으로 대체   
+>     
