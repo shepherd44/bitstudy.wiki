@@ -90,3 +90,12 @@ select * from emp where ename like '%IN%';
 select * from emp where hiredate list '81%';
 select * from emp where comm is null;
 ```
+
+| 우선순위 | operators  |
+|---|---|
+| 1 | Arithmetic operators |
+| 2 | Comparison operators |
+| 3 | NOT |
+| 4 | AND |
+| 5 | OR |
+
