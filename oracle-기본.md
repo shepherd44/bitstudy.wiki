@@ -45,8 +45,10 @@ select ename, nvl(comm,0) from emp;
 select ename||'의입사일자:'||hiredate||'.' from emp;   
 ```
  * literals   
->문자열로 무조건 단따온표 사용('')   
->ex) ex) select ename||'의 생일:'||hiredate||'.' from emp;   
+문자열로 무조건 단따온표 사용('')   
+```SQL
+select ename||'의 생일:'||hiredate||'.' from emp;   
+```
  * dual   
 더미 테이블   
 ```SQL
@@ -77,10 +79,7 @@ from emp
 ```SQL
 select ename from emp where ename == 'Smith';
 select ename, sal from emp where sal >= 1000;
-```
-   
-
-   
+```   
  * wildcard   
 1. '%'   
 0개 이상의 문자
