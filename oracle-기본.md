@@ -70,20 +70,31 @@ select ename from emp where ename == 'Smith';
 select ename, sal from emp where sal >= 1000;
 ```
    
- * IN(list) - or 조건으로 검색조건 지정   
- * ANY(list) - 각 list의 조건을 하나라도 만족하는 데이터를 찾음(=, !=, >, <, <=, >= 필요)
- * ALL(list) - 각 list조건을 모두 만족하는 (=, !=, >, <, <=, >= 필요)
- * EXISTS(subquery) - subquery가 하나라도 있다면 
+
+   
+ * wildcard   
+1. '%'   
+0개 이상의 문자
+2. '_'   
+1개의 문자   
+
+
+ * comparison operators   
+>IN(list)   
+>>or 조건으로 검색조건 지정   \
+>ANY(list)   
+>>각 list의 조건을 하나라도 만족하는 데이터를 찾음(=, !=, >, <, <=, >= 필요)   
+>ALL(list)   
+>>각 list조건을 모두 만족하는 (=, !=, >, <, <=, >= 필요)   
+>EXISTS(subquery)   
+>>subquery가 하나라도 있다면   
 ```SQL
 select * from emp where deptno in(10,20);
 select * from emp where job = any('CLERK','SALESMAN');
 ```
-   
- * between A and B
- * a like b
- * is null 
- * wildcard'%' - 0개 이상의 문자
- * wildcard'_' - 1개의 문자
+> between A and B   
+> a like b   
+> is null   
 ```SQL
 select * from emp where sal between 1000 and 2000;
 select * from emp where ename like '%IN%';
@@ -91,6 +102,16 @@ select * from emp where hiredate list '81%';
 select * from emp where comm is null;
 ```
 
+
+ * order by
+정렬
+```SQL
+select * from emp order by ename;
+select * from emp order by 2desc;
+select * from emp order by 3desc;
+```
+
+ * logical operators
 | 우선순위 | operators  |
 |---|---|
 | 1 | Arithmetic operators |
