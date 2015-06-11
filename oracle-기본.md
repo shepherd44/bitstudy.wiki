@@ -52,6 +52,7 @@ select ename||'의입사일자:'||hiredate||'.' from emp;
 ```SQL
 select 100+100 from dual;    
 ```   
+
  * case   
 switch - case 문법
 ```SQL
@@ -59,12 +60,33 @@ CASE expr1 WHEN expr2 THEN expr3
           [WHEN expr4 THEN expr5    
            ……    
            ELSE expr6]     
-END    
+END
 ```    
+
  * where
 검색 조건 지정
 ```SQL
 select ename from emp where ename == 'Smith';
 select ename, sal from emp where sal >= 1000;
-select ename, comm from emp where comm <> null;
+```
+   
+ * IN(list) - or 조건으로 검색조건 지정   
+ * ANY(list) - 각 list의 조건을 하나라도 만족하는 데이터를 찾음(=, !=, >, <, <=, >= 필요)
+ * ALL(list) - 각 list조건을 모두 만족하는 (=, !=, >, <, <=, >= 필요)
+ * EXISTS(subquery) - subquery가 하나라도 있다면 
+```SQL
+select * from emp where deptno in(10,20);
+select * from emp where job = any('CLERK','SALESMAN');
+```
+   
+ * between A and B
+ * a like b
+ * is null 
+ * wildcard'%' - 0개 이상의 문자
+ * wildcard'_' - 1개의 문자
+```SQL
+select * from emp where sal between 1000 and 2000;
+select * from emp where ename like '%IN%';
+select * from emp where hiredate list '81%';
+select * from emp where comm is null;
 ```
