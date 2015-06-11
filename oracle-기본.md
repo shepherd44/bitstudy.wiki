@@ -1,0 +1,70 @@
+#ORACLE 기본
+   
+##ORACLE DBMS 명령어   
+ - conn (ID)/(Password)   
+>계정 연결   
+ - create user (유저네임) identified by (패스워드);   
+>유저 생성
+ - grant (resource), connect to (계정ID)   
+ - grant (DBA) to (유저ID);
+> 권한 부여   
+ - @(filepath)   
+>sql파일 실행   
+ - set (속성) (속성값);   
+>속성 설정   
+ - rem (문장);   
+>주석    
+ - ed    
+>마지막 명령어가 저장된 버퍼   
+ - /   
+>마지막 명령어 재실행   
+ - exit
+>종료   
+ - DESC name   
+>테이블 콜롬 속성 확인   
+>name: Table, View or Synonym name   
+
+##ORACLE SQL 문법
+ - 대소문자 구분 안함   
+ - 문장의 끝은 ';'   
+ - 공백은 무시됨   
+ * 
+select *|{[ALL|DISTINCT] column | expr[alias],...} from table   
+```SQL
+select * from (DBNAME);   
+select ename, sal, comm from emp;   
+```
+ * nvl(*,*)   
+null일경우 왼쪽값, 아닐경우 오른쪽값으로 대체   
+```SQL
+select ename, nvl(comm,0) from emp;   
+```
+ * ||
+>문자열 붙이기(strcat)   
+```SQL
+select ename||'의입사일자:'||hiredate||'.' from emp;   
+```
+ * literals   
+>문자열로 무조건 단따온표 사용('')   
+>ex) ex) select ename||'의 생일:'||hiredate||'.' from emp;   
+ * dual   
+더미 테이블   
+```SQL
+select 100+100 from dual;    
+```   
+ * case   
+switch - case 문법
+```SQL
+CASE expr1 WHEN expr2 THEN expr3    
+          [WHEN expr4 THEN expr5    
+           ……    
+           ELSE expr6]     
+END    
+```    
+ * where
+검색 조건 지정
+```SQL
+select ename from emp where ename == 'Smith';
+select ename, sal from emp where sal >= 1000;
+select ename, comm from emp where comm <> null;
+```
