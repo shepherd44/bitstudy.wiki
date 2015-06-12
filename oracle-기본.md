@@ -1,5 +1,6 @@
 #ORACLE 기본
-   
+
+
 ##ORACLE DBMS 명령어   
  * conn (ID)/(Password)   
 계정 연결   
@@ -127,4 +128,55 @@ select * from emp order by 3desc;
 >>| 3 | NOT |
 >>| 4 | AND |
 >>| 5 | OR |
+
+##Table Join
+```
+* 최종적으로 얻고자 하는 data가 여러 개의 table에 흩어져 있는 경우, 또는 최종적으로 얻고자 하는 data를 가져오기 위해 여러 table을 연관시켜야 하는 경우 Join을 사용한다.   
+* 대부분의 경우 한 table의 Primary Key와 다른 table의 Foreign Key를 사용하여 join condition을 작성하게 된다.   
+* Join condition이 빠지면 Cartesian product가 발생하므로 유의하여야 한다.   
+```
+
+* Oracle Term
+
+>Cartesian Product   
+>>'''   
+>>'''   
+>   
+>Equijoin   
+>>```
+>>```
+>        
+>Non-equijoin   
+>>```
+>>```   
+>>```SQL
+  SELECT *
+  FROM emp e, salgrade s
+  WHERE  e.sal BETWEEN s.losal AND s.hisal;
+>>```
+>      
+>Outer join   
+>>```
+Outer join operator는 하나의 SELECT 문 안에서 하나의 table에만 사용할 수 있으며 아래와 같은 구조를 갖는다.  
+   SELECT table.column, table.column
+   FROM table1.table2
+   WHERE table1.column(+) = table2.column;
+(+) 연산자는 조인 조건의 필요한 곳에 붙이도록 한다. 어느 쪽에 붙이느냐 에 따라 의미가 변하므로 올바른 위치에 붙여야 한다.
+>>```
+>>```SQL   
+>>SELECT dname, ename
+>>FROM dept d, emp e
+>>WHERE d.deptno = e.deptno(+);
+>>```  
+>   
+>Self join   
+>>```
+Self join의 경우 동일한 table 명이 2개 이상 사용되므로 반드시 table alias를 사용한다.
+   SELECT emp.ename, mgr.ename
+   FROM emp, emp mgr
+   WHERE emp.mgr = mgr.empno;
+>>```
+>> Example)   
+>>```SQL
+>>```   
 
