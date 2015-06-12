@@ -5,68 +5,93 @@
 
 ##ORACLE DBMS 명령어   
  * conn (ID)/(Password)   
-계정 연결   
+>계정 연결   
+
  * create user (유저네임) identified by (패스워드)   
-유저 생성
+>유저 생성
+
  * grant (resource), connect to (계정ID)   
  * grant (DBA) to (유저ID);
-권한 부여   
+>권한 부여   
+
  * @(filepath)   
-sql파일 실행   
+>sql파일 실행   
+
  * set (속성) (속성값);   
-속성 설정   
+>속성 설정   
+
  * rem (문장);   
-주석    
+>주석    
+
  * ed    
-마지막 명령어가 저장된 버퍼   
+>마지막 명령어가 저장된 버퍼   
+
  * /   
-마지막 명령어 재실행   
+>마지막 명령어 재실행   
+
  * exit
-종료   
+>종료   
+
  * DESC name   
-테이블 콜롬 속성 확인   
-name: Table, View or Synonym name   
+>테이블 콜롬 속성 확인   
+>name: Table, View or Synonym name   
 
 ##ORACLE SQL 문법
-* 대소문자 구분 안함   
-* 문장의 끝은 ';'   
-* 공백은 무시됨   
-* 
+```
+대소문자 구분 안함   
+문장의 끝은 ';'   
+공백은 무시됨   
+```
+
+###table검색
+*select
+>```
 select *|{[ALL|DISTINCT] column | expr[alias],...} from table   
-```SQL
+>```
+>Example)   
+>>```SQL
 select * from (DBNAME);   
 select ename, sal, comm from emp;   
-```
+>>```
+
  * nvl(*,*)   
-null일경우 왼쪽값, 아닐경우 오른쪽값으로 대체   
-```SQL
+>null일경우 왼쪽값, 아닐경우 오른쪽값으로 대체   
+>Example)   
+>>```SQL
 select ename, nvl(comm,0) from emp;   
-```
+>>```
+
  * ||
 >문자열 붙이기(strcat)   
-```SQL
+>>Example)   
+>> ```SQL
 select ename||'의입사일자:'||hiredate||'.' from emp;   
-```
- * literals   
-문자열로 무조건 단따온표 사용('')   
-```SQL
+>> ```
+
+* literals   
+>문자열로 무조건 단따온표 사용('')   
+>Example)   
+>>```SQL
 select ename||'의 생일:'||hiredate||'.' from emp;
-```
+>>```
+
  * dual   
-더미 테이블   
-```SQL
+>더미 테이블   
+>>```SQL
 select 100+100 from dual;    
-```   
+>>```   
+
  * case   
+>```
 switch - case 문법
-```SQL
 CASE expr1 WHEN expr2 THEN expr3    
           [WHEN expr4 THEN expr5    
            ……    
            ELSE expr6]     
 END
-```    
-```SQL
+>```
+>Example)   
+>>```SQL
 select ename, sal, deptno,
 case deptno
 when 10 then sal * 1.2
@@ -75,13 +100,18 @@ when 30 then sal * 1.1
 else sal
 end new_sal
 from emp
-```
+>>```
+
  * where
+>'''
 검색 조건 지정
-```SQL
+>```
+>Example)   
+>>```SQL
 select ename from emp where ename == 'Smith';
 select ename, sal from emp where sal >= 1000;
-```   
+>>```   
+
 * wildcard   
 > '%'   
 >>0개 이상의 문자   
@@ -119,24 +149,25 @@ select * from emp where comm is null;
 >   
 
 * order by  
- column 정렬   
-```SQL
+>column 정렬   
+>Example)   
+>>```SQL
 select * from emp order by ename;
 select * from emp order by 2desc;
 select * from emp order by 3desc;
-```
+>>```
 
 * logical operators   
-연산자 우선순위   
->| 우선순위 | operators  |
->|---|---|
->| 1 | Arithmetic operators |
->| 2 | Comparison operators |
->| 3 | NOT |
->| 4 | AND |
->| 5 | OR |
+>연산자 우선순위   
+>>| 우선순위 | operators  |
+>>|---|---|
+>>| 1 | Arithmetic operators |
+>>| 2 | Comparison operators |
+>>| 3 | NOT |
+>>| 4 | AND |
+>>| 5 | OR |
 
-##Table Join
+###Table Join
 ```
 최종적으로 얻고자 하는 data가 여러 개의 table에 흩어져 있는 경우, 또는 최종적으로 얻고자 하는 data를 가져오기 위해 여러 table을 연관시켜야 하는 경우 Join을 사용한다.   
 대부분의 경우 한 table의 Primary Key와 다른 table의 Foreign Key를 사용하여 join condition을 작성하게 된다.   
@@ -244,32 +275,33 @@ Self join의 경우 동일한 table 명이 2개 이상 사용되므로 반드시
 
 ##Aggregate Function
 * Groups by
-```
+>```
 원하는 row를 동일한 data들로 group을 만든다.
-```
->```SQL
+>```
+>Example)   
+>>```SQL
 select job, avg(sal)
 from emp
 where hiredate between '81/01/01' and '81/12/31'
 group by job;
->```
+>>```
 
 * aggregate Function
-```
+>```
 aggregate 함수를 사용하여 그룹내의 항목들의 aggregate를 구하기 위해선 group by를 이용하여 그룹을 묶어주어야 한다.
 group by를 사용하지 않을 경우 table의 모든 항목들에 대한 함수 결과 하나를 반환한다.
-```
+>```
 >Example) group by를 사용한 쿼리와 사용하지 않은 쿼리
->```SQL
+>>```SQL
    SELECT MAX(sal), MIN(sal) FROM emp;
    SELECT job, MAX(sal), MIN(sal) FROM emp GROUP BY job;
->```
+>>```
 
 * having 조건
-```
+>```
 You use aggregate functions in the HAVING clause to eliminate groups from the output based on the results of the aggregate functions.
-```
-```
+>```
+>```
 SELECT   column, aggregate_function 
 FROM     table
 [WHERE   condition]
@@ -284,9 +316,9 @@ FROM     table
 (3) (2)의 결과 group들에 대해 HAVING clause를 만족하는 group들을 찾는다. 
 (4) (3)의 결과 group들에 대해 SELECT list의 expression을 구한다. 
 (5) (4)의 결과를 ORDER BY clause에 따라 정렬한다.
-```
+>```
 
-##Advanced Query(SubQuery)
+###Advanced Query(SubQuery)
 *Subquery의 특징 
 >```
 1. subquery는 괄호로 묶어야 한다. 
@@ -295,14 +327,14 @@ FROM     table
 4. subquery 실행 결과 row의 개수에 따라 operator의 종류를 맞게 써준다. 
 >```
 >Example)  
->```SQL
+>>```SQL
 SELECT ename,sal FROM emp 
 WHERE sal < (SELECT  AVG(sal) FROM emp);
->```
+>>```
 
 *subquery 특징
 >subquery는 join을 대체가능   
->>example) 서브쿼리 사용으로 join 대체
+>example) 서브쿼리 사용으로 join 대체
 >>```SQL
 SELECT e.ename, e.sal
 FROM emp e, (SELECT deptno, MAX(sal) msal FROM emp GROUP BY deptno) g
