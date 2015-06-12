@@ -1,5 +1,7 @@
 #ORACLE 기본
-
+* [Oracle 명령어]()
+* [Oracle 문법]()
+* [Table_Join]()
 
 ##ORACLE DBMS 명령어   
  * conn (ID)/(Password)   
@@ -26,10 +28,10 @@ sql파일 실행
 name: Table, View or Synonym name   
 
 ##ORACLE SQL 문법
- * 대소문자 구분 안함   
- * 문장의 끝은 ';'   
- * 공백은 무시됨   
- * 
+* 대소문자 구분 안함   
+* 문장의 끝은 ';'   
+* 공백은 무시됨   
+* 
 select *|{[ALL|DISTINCT] column | expr[alias],...} from table   
 ```SQL
 select * from (DBNAME);   
@@ -48,14 +50,13 @@ select ename||'의입사일자:'||hiredate||'.' from emp;
  * literals   
 문자열로 무조건 단따온표 사용('')   
 ```SQL
-select ename||'의 생일:'||hiredate||'.' from emp;   
+select ename||'의 생일:'||hiredate||'.' from emp;
 ```
  * dual   
 더미 테이블   
 ```SQL
 select 100+100 from dual;    
 ```   
-
  * case   
 switch - case 문법
 ```SQL
@@ -81,35 +82,39 @@ from emp
 select ename from emp where ename == 'Smith';
 select ename, sal from emp where sal >= 1000;
 ```   
- * wildcard   
-1. '%'   
-0개 이상의 문자
-2. '_'   
-1개의 문자   
-
+* wildcard   
+> '%'   
+>>0개 이상의 문자   
+>   
+>'_'   
+>>1개의 문자
 
  * comparison operators   
 >IN(list)   
 >>or 조건으로 검색조건 지정   
+>   
 >ANY(list)   
 >>각 list의 조건을 하나라도 만족하는 데이터를 찾음(=, !=, >, <, <=, >= 필요)   
+>   
 >ALL(list)   
 >>각 list조건을 모두 만족하는 (=, !=, >, <, <=, >= 필요)   
+>   
 >EXISTS(subquery)   
 >>subquery가 하나라도 있다면   
-```SQL
+>>```SQL
 select * from emp where deptno in(10,20);
 select * from emp where job = any('CLERK','SALESMAN');
-```
+>>```
+>   
 > between A and B   
 > a like b   
 > is null   
-```SQL
+>>```SQL
 select * from emp where sal between 1000 and 2000;
 select * from emp where ename like '%IN%';
 select * from emp where hiredate list '81%';
 select * from emp where comm is null;
-```
+>>```
  * order by 
 정렬
 ```SQL
@@ -117,37 +122,79 @@ select * from emp order by ename;
 select * from emp order by 2desc;
 select * from emp order by 3desc;
 ```
-
  * logical operators
-
->우선순위   
->>| 우선순위 | operators  |
->>|---|---|
->>| 1 | Arithmetic operators |
->>| 2 | Comparison operators |
->>| 3 | NOT |
->>| 4 | AND |
->>| 5 | OR |
+우선순위   
+>| 우선순위 | operators  |
+>|---|---|
+>| 1 | Arithmetic operators |
+>| 2 | Comparison operators |
+>| 3 | NOT |
+>| 4 | AND |
+>| 5 | OR |
 
 ##Table Join
 ```
-* 최종적으로 얻고자 하는 data가 여러 개의 table에 흩어져 있는 경우, 또는 최종적으로 얻고자 하는 data를 가져오기 위해 여러 table을 연관시켜야 하는 경우 Join을 사용한다.   
-* 대부분의 경우 한 table의 Primary Key와 다른 table의 Foreign Key를 사용하여 join condition을 작성하게 된다.   
-* Join condition이 빠지면 Cartesian product가 발생하므로 유의하여야 한다.   
+최종적으로 얻고자 하는 data가 여러 개의 table에 흩어져 있는 경우, 또는 최종적으로 얻고자 하는 data를 가져오기 위해 여러 table을 연관시켜야 하는 경우 Join을 사용한다.   
+대부분의 경우 한 table의 Primary Key와 다른 table의 Foreign Key를 사용하여 join condition을 작성하게 된다.   
+Join condition이 빠지면 Cartesian product가 발생하므로 유의하여야 한다.   
 ```
+* Table Alias   
+>```
+아래와 같이 table을 두개이상 참조할 경우 동일한 이름의 column은 어느 table의 소속인 불명확하게 된다.
+   SELECT  ename, dname
+   FROM emp, dept
+   WHERE emp.deptno= dept.deptno;
+이럴경우 아래와 같이 해당 table의 alias를 주어 column의 소속을 명확하게 해준다.
+   SELECT e.ename, d.dname
+   FROM empe, dept d
+   WHERE e.deptno= d.deptno;
+>```
 
 * Oracle Term
-
+>   
 >Cartesian Product   
->>'''   
+>>```
+
+>>```
+>>Example)   
+>>'''SQL
+   SELECT * FROM emp 
+   CROSS JOIN dept;
 >>'''   
 >   
->Equijoin   
+>Equijoin
 >>```
+A Equijoin is a query retrieves data from more than two related tables using equality comparison operator in the join condition.
+>>```   
+>>Example) 기본   
+>>```SQL
+   SELECT * FROM dept, emp 
+   WHERE dept.deptno = emp.deptno;
+>>```
+>>Example) 조건 사용
+>>```SQL
+31번 부서의 이름과 그 부서에 근무하는 사원의 이름을 출력
+   SELECT d.name, e.last_name FROM s_dept d, s_emp e  
+   WHERE d.id = e.dept_id AND d.id = 31;
+1,2 번 지역의 이름과 그곳에 있는 부서의 이름을 출력
+   SELECT r.name, d.name FROM s_region r, s_dept d  
+   WHERE r.id = d.region_id AND (r.id =1 OR r.id = 2);
+Bunny Boot 라는 제품에 대한 주문번호, 주문 날짜, 수량을 출력
+   SELECT o.id, o.date_ordered, i.quantity, p.name  
+   FROM s_ord o, s_item i, s_product p 
+   WHERE o.id = i.ord_id AND i.product_id = p.id AND p.name =  
+   'Bunny Boot';
+>>```
+>>다른 Join과 비교   
+>>```SQL
+SELECT * FROM dept NATURAL JOIN emp;
+SELECT * FROM dept JOIN emp USING(deptno);
+SELECT * FROM dept d JOIN emp e ON (d.deptno = e.deptno);
 >>```
 >        
 >Non-equijoin   
 >>```
+Equal(=)이외의 연산자를 사용하여 join condition을 작성한 경우 non-equijoin이라고 한다.
 >>```   
 >>```SQL
   SELECT *
@@ -162,6 +209,14 @@ Outer join operator는 하나의 SELECT 문 안에서 하나의 table에만 사�
    FROM table1.table2
    WHERE table1.column(+) = table2.column;
 (+) 연산자는 조인 조건의 필요한 곳에 붙이도록 한다. 어느 쪽에 붙이느냐 에 따라 의미가 변하므로 올바른 위치에 붙여야 한다.
+위의 outer join 경우, table1에 matching 되는 row가 없는 table2의 모든 row에 대해서 Oracle은 table1의 select list 값들을 모두 NULL로 return해준다.
+>>```
+>> 아래 쿼리문의 차이점은?
+>>```SQL
+   SELECT e.id, e.last_name, c.name FROM s_emp e, s_customer c 
+   WHERE e.id = c.sales_rep_id (+)  ORDER BY  e.id;
+   SELECT e.id, e.last_name, c.name FROM s_emp e, s_customer c 
+   WHERE e.id (+) = c.sales_rep_id ORDER BY  e.id;
 >>```
 >>```SQL   
 >>SELECT dname, ename
@@ -178,5 +233,9 @@ Self join의 경우 동일한 table 명이 2개 이상 사용되므로 반드시
 >>```
 >> Example)   
 >>```SQL
+   SELECT worker.last_name ||' works for '|| manager.last_name 
+   FROM s_emp worker, s_emp manager  
+   WHERE worker.manager_id=manager.id;
 >>```   
+
 
