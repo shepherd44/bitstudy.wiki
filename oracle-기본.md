@@ -44,7 +44,7 @@
 ```
 
 ###table검색
-*select
+* select
 >```
 select *|{[ALL|DISTINCT] column | expr[alias],...} from table   
 >```
@@ -54,14 +54,14 @@ select * from (DBNAME);
 select ename, sal, comm from emp;   
 >>```
 
- * nvl(*,*)   
+* nvl(*,*)   
 >null일경우 왼쪽값, 아닐경우 오른쪽값으로 대체   
 >Example)   
 >>```SQL
 select ename, nvl(comm,0) from emp;   
 >>```
 
- * ||
+* ||
 >문자열 붙이기(strcat)   
 >>Example)   
 >> ```SQL
@@ -75,13 +75,13 @@ select ename||'의입사일자:'||hiredate||'.' from emp;
 select ename||'의 생일:'||hiredate||'.' from emp;
 >>```
 
- * dual   
+* dual   
 >더미 테이블   
 >>```SQL
-select 100+100 from dual;    
->>```   
+select 100+100 from dual;   
+>>```
 
- * case   
+* case   
 >```
 switch - case 문법
 CASE expr1 WHEN expr2 THEN expr3    
@@ -186,10 +186,9 @@ Join condition이 빠지면 Cartesian product가 발생하므로 유의하여야
 >```
 
 * Oracle Term
->   
->Cartesian Product   
+>오라클 문법   
+>* Cartesian Product   
 >>```
-
 >>```
 >>Example)   
 >>'''SQL
@@ -197,7 +196,7 @@ Join condition이 빠지면 Cartesian product가 발생하므로 유의하여야
    CROSS JOIN dept;
 >>'''   
 >   
->Equijoin
+>* Equijoin
 >>```
 A Equijoin is a query retrieves data from more than two related tables using equality comparison operator in the join condition.
 >>```   
@@ -227,7 +226,7 @@ SELECT * FROM dept JOIN emp USING(deptno);
 SELECT * FROM dept d JOIN emp e ON (d.deptno = e.deptno);
 >>```
 >        
->Non-equijoin   
+>* Non-equijoin   
 >>```
 Equal(=)이외의 연산자를 사용하여 join condition을 작성한 경우 non-equijoin이라고 한다.
 >>```   
@@ -237,7 +236,7 @@ Equal(=)이외의 연산자를 사용하여 join condition을 작성한 경우 n
   WHERE  e.sal BETWEEN s.losal AND s.hisal;
 >>```
 >      
->Outer join   
+>* Outer join   
 >>```
 Outer join operator는 하나의 SELECT 문 안에서 하나의 table에만 사용할 수 있으며 아래와 같은 구조를 갖는다.  
    SELECT table.column, table.column
@@ -308,9 +307,7 @@ FROM     table
 [GROUP BY  group_by_expression]
 [HAVING      aggregate _condition]
 [ORDER BY  column];
-
 위 질의의 실행 순서는 다음과 같다. 
-
 (1) FROM clause의 table에서 WHERE clause를 만족하는 row들을 찾는다. 
 (2) (1)의 결과 row들을 GROUP BY clause에 따라 grouping한다. 
 (3) (2)의 결과 group들에 대해 HAVING clause를 만족하는 group들을 찾는다. 
