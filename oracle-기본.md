@@ -334,6 +334,9 @@ create table student
    sPhone   char(12)
 )
 >>```
+>   
+>제약조건   
+>>
 
 * insert 명령어
 >```SQL
@@ -344,8 +347,8 @@ INSERT INTO table_name [(column [, column...] )]
 >>```SQL
 insert into student
 values(1, 'sam', 'bit', 'bit1234', 'bit@bit.com', '00000000000');
-inser into student(sCode,sId,sPw)
-values(2, 'aaa', aaa1234');
+insert into student(sCode,sId,sPw)
+values(2, 'aaa', 'aaa1234');
 >>```
 
 * update 명령어
@@ -359,3 +362,4 @@ update student
 set sName = 'jone'
 where sCode = 2;
 >>```
+
