@@ -89,7 +89,8 @@ select ename, sal from emp where sal >= 1000;
 >'_'   
 >>1개의 문자
 
- * comparison operators   
+* comparison operators   
+비교연산자
 >IN(list)   
 >>or 조건으로 검색조건 지정   
 >   
@@ -115,15 +116,18 @@ select * from emp where ename like '%IN%';
 select * from emp where hiredate list '81%';
 select * from emp where comm is null;
 >>```
- * order by 
-정렬
+>   
+
+* order by  
+ column 정렬   
 ```SQL
 select * from emp order by ename;
 select * from emp order by 2desc;
 select * from emp order by 3desc;
 ```
- * logical operators
-우선순위   
+
+* logical operators   
+연산자 우선순위   
 >| 우선순위 | operators  |
 >|---|---|
 >| 1 | Arithmetic operators |
@@ -238,4 +242,120 @@ Self join의 경우 동일한 table 명이 2개 이상 사용되므로 반드시
    WHERE worker.manager_id=manager.id;
 >>```   
 
+##Aggregate Function
+* Groups by
+```
+원하는 row를 동일한 data들로 group을 만든다.
+```
+>```SQL
+select job, avg(sal)
+from emp
+where hiredate between '81/01/01' and '81/12/31'
+group by job;
+>```
 
+* aggregate Function
+```
+aggregate 함수를 사용하여 그룹내의 항목들의 aggregate를 구하기 위해선 group by를 이용하여 그룹을 묶어주어야 한다.
+group by를 사용하지 않을 경우 table의 모든 항목들에 대한 함수 결과 하나를 반환한다.
+```
+>Example) group by를 사용한 쿼리와 사용하지 않은 쿼리
+>```SQL
+   SELECT MAX(sal), MIN(sal) FROM emp;
+   SELECT job, MAX(sal), MIN(sal) FROM emp GROUP BY job;
+>```
+
+* having 조건
+```
+You use aggregate functions in the HAVING clause to eliminate groups from the output based on the results of the aggregate functions.
+```
+```
+SELECT   column, aggregate_function 
+FROM     table
+[WHERE   condition]
+[GROUP BY  group_by_expression]
+[HAVING      aggregate _condition]
+[ORDER BY  column];
+
+위 질의의 실행 순서는 다음과 같다. 
+
+(1) FROM clause의 table에서 WHERE clause를 만족하는 row들을 찾는다. 
+(2) (1)의 결과 row들을 GROUP BY clause에 따라 grouping한다. 
+(3) (2)의 결과 group들에 대해 HAVING clause를 만족하는 group들을 찾는다. 
+(4) (3)의 결과 group들에 대해 SELECT list의 expression을 구한다. 
+(5) (4)의 결과를 ORDER BY clause에 따라 정렬한다.
+```
+
+##Advanced Query(SubQuery)
+*Subquery의 특징 
+>```
+1. subquery는 괄호로 묶어야 한다. 
+2. subquery는 연산자의 오른쪽에 나타나야 한다. 
+3. subquery는 여러 SQL 문장에서 사용 가능하다. 
+4. subquery 실행 결과 row의 개수에 따라 operator의 종류를 맞게 써준다. 
+>```
+>Example)  
+>```SQL
+SELECT ename,sal FROM emp 
+WHERE sal < (SELECT  AVG(sal) FROM emp);
+>```
+
+*subquery 특징
+>subquery는 join을 대체가능   
+>>example) 서브쿼리 사용으로 join 대체
+>>```SQL
+SELECT e.ename, e.sal
+FROM emp e, (SELECT deptno, MAX(sal) msal FROM emp GROUP BY deptno) g
+WHERE e.deptno=g.deptno AND e.sal = g.msal;
+->
+select ename, sal from emp
+where sal in (select max(sal) from emp group by deptno)
+>>```
+>   
+
+##테이블 관리
+* create
+>```SQL
+CREATE　TABLE [schema.]table_name(
+   column datatype[DEFAULT expr] [column_constraints],
+   …… ,
+   [table_constraints]
+);
+>```
+>Example)
+>>```SQL
+create table student
+(
+   sCode    number    primary key,
+   sName    char(100),
+   sId      char(12),
+   sPw      char(12),
+   sEmail   char(50),
+   sPhone   char(12)
+)
+>>```
+
+* insert 명령어
+>```SQL
+INSERT INTO table_name [(column [, column...] )]
+{VALUES (value[, value...])|Subquery};  
+>```
+>Example)
+>>```SQL
+insert into student
+values(1, 'sam', 'bit', 'bit1234', 'bit@bit.com', '00000000000');
+inser into student(sCode,sId,sPw)
+values(2, 'aaa', aaa1234');
+>>```
+
+* update 명령어
+>```
+UPDATE {table_name |subquery}
+SET column= value[,column= value}  [WHERE condition];
+>```
+>Example)
+>>```SQL
+update student
+set sName = 'jone'
+where sCode = 2;
+>>```
