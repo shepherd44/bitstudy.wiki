@@ -50,6 +50,7 @@ SqlConnection conn = new SqlConnection("Data Source=DBNAME;Initial Catalog=*;Per
 conn.Open();
 SqlCommand cmd = new SqlCommand("select RPos from bit_Room", conn);
 SqlDataReader reader = cmd.ExecuteReader();
+if(reader.Read())
 string str = reader["RPos"].ToString();
 conn.Close();
 >>```
