@@ -35,18 +35,31 @@ conn.Close();
 ```
 2)연결 지향
 SqlCommand.ExcuteReader()
-
-SqlCommand.ExcuteScalar()
-단일값 반환
-SqlCommand.ExcuteNonQuery()
-반환값이 없는 쿼리
-
 Example) SqlDataReader를 이용하여 데이터 가져오기
 ```C#
 SqlConnection conn = new SqlConnection("Data Source=DBNAME;Initial Catalog=*;Persist Security Info=True;User ID=ID;Password=PW!");
 conn.Open();
 SqlCommand cmd = new SqlCommand("select RPos from bit_Room", conn);
 SqlDataReader reader = cmd.ExecuteReader();
-
+string str = reader["RPos"].ToString();
 conn.Close();
 ```
+SqlCommand.ExcuteScalar()
+단일값 반환
+Example)
+```C#
+string cmdstr = string.Format("select count(*) from bit_StudentInfo where SID='{0}' and SPassword='{1}'", tb_id.Text, tb_pw.Text);
+SqlCommand cmd = new SqlCommand(cmdstr, conn);
+int count = int.Parse(cmd.ExecuteScalar().ToString());
+if (count == 1)
+{
+    Session.Add("SID", tb_id.Text);
+    Response.Redirect("/Default.aspx");
+}
+            
+conn.Close();
+```
+
+SqlCommand.ExcuteNonQuery()
+반환값이 없는 쿼리
+
