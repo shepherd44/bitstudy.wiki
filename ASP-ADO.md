@@ -1,7 +1,10 @@
 #ADO.net   
-데이타 베이스에 연결 처리하기 위한 클래스들의 모음   
-* 주요class   
->   
+데이타 베이스에 연결 처리하기 위한 클래스들의 모음
+
+##ADO.NET class
+* ADO.NET 주요 class   
+ 주로 쓰이는 클래스들   
+
 >System.Data   
 >>DB 관련 class들   
 >   
