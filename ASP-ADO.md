@@ -77,6 +77,29 @@ conn.Close();
 string temp;
 >>```
 
+* 저장된 procedure로 쿼리 실행   
+>Example) 로그인 procedure와 procedure를 이용한 쿼리 실행 예
+>>```SQL
+CREATE PROCEDURE UP_STUDENTINFO_LOGIN_HJM
+	@id varchar(20),
+	@pw varchar(20)
+AS
+	SELECT COUNT(*)
+	from Bit_StudentInfo
+	where SID = @id and SPassword = @pw;
+>>```
+>>```C#
+SqlCommand cmd = new SqlCommand();
+cmd.Connection = conn;
+cmd.CommandType = CommandType.StoredProcedure;
+cmd.CommandText = "UP_STUDENTINFO_LOGIN_HJM";
+//매개변수
+SqlParameter pid = new SqlParameter("@id", this.tb_id.Text);
+SqlParameter ppw = new SqlParameter("@pw", this.tb_pw.Text);
+cmd.Parameters.Add(pid);
+cmd.Parameters.Add(ppw);
+int cnt = int.Parse(cmd.ExecuteScalar().ToString());
+>>```
 ##DAO
 
 
